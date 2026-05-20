@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reino dos Cálculos — Princesas da Matemática</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="sparkle-bg"></div>
+
+    <header class="hero">
+        <div class="crown-deco">👑</div>
+        <h1 class="title">Reino dos Cálculos</h1>
+        <p class="subtitle">✨ Princesas da Matemática ✨</p>
+        <p class="hero-description">Três princesas, três métodos numéricos, um conto matemático encantado</p>
+    </header>
+
+    <nav class="princess-tabs">
+        <button class="tab-btn active" data-tab="cinderela">
+            <span class="tab-emoji">👠</span>
+            <div class="tab-text">
+                <span class="tab-princess">Cinderela</span>
+                <span class="tab-method">Bisseção</span>
+            </div>
+        </button>
+        <button class="tab-btn" data-tab="bela">
+            <span class="tab-emoji">🌹</span>
+            <div class="tab-text">
+                <span class="tab-princess">Bela</span>
+                <span class="tab-method">Newton-Raphson</span>
+            </div>
+        </button>
+        <button class="tab-btn" data-tab="rapunzel">
+            <span class="tab-emoji">🗼</span>
+            <div class="tab-text">
+                <span class="tab-princess">Rapunzel</span>
+                <span class="tab-method">Eliminação de Gauss</span>
+            </div>
+        </button>
+    </nav>
+
+    <main class="content">
+
+        <!-- CINDERELA — BISSEÇÃO -->
+        <section id="cinderela" class="princess-section active theme-cinderela">
+            <div class="princess-header">
+                <div class="princess-icon">👠</div>
+                <div class="princess-info">
+                    <h2>Cinderela & a Bisseção</h2>
+                    <p class="princess-quote">"À meia-noite, o intervalo se divide..."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <p class="method-description">
+                    Assim como o sapatinho de cristal serve em apenas um pé, a bisseção
+                    encontra a raiz dividindo o intervalo ao meio a cada passo, até encaixar perfeitamente.
+                </p>
+
+                <form id="form-bissecao" class="form-grid">
+                    <div class="form-field full">
+                        <label for="bi-funcao">Função f(x)</label>
+                        <input type="text" id="bi-funcao" placeholder="ex: x**3 - 4*x - 9" required>
+                        <small>Use <code>x</code> como variável. Sintaxe Python: <code>**</code> para potência.</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bi-a">Limite inferior (a)</label>
+                        <input type="number" id="bi-a" step="any" placeholder="ex: 2" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bi-b">Limite superior (b)</label>
+                        <input type="number" id="bi-b" step="any" placeholder="ex: 3" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bi-erro">Tolerância (ε)</label>
+                        <input type="number" id="bi-erro" step="any" placeholder="ex: 0.001" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bi-iter">Máximo de iterações</label>
+                        <input type="number" id="bi-iter" placeholder="ex: 100" value="100" required>
+                    </div>
+
+                    <div class="form-field full">
+                        <button type="submit" class="btn-magic">
+                            <span>✨ Encontrar Raiz ✨</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultado-bissecao" class="resultado"></div>
+            </div>
+        </section>
+
+        <!-- BELA — NEWTON-RAPHSON -->
+        <section id="bela" class="princess-section theme-bela">
+            <div class="princess-header">
+                <div class="princess-icon">🌹</div>
+                <div class="princess-info">
+                    <h2>Bela & o Método de Newton-Raphson</h2>
+                    <p class="princess-quote">"Cada tangente revela um pouco mais da resposta..."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <p class="method-description">
+                    Bela viu além das aparências e encontrou o príncipe na fera. O método de
+                    Newton-Raphson também enxerga além: usa a derivada para traçar tangentes
+                    que se aproximam da raiz com elegância encantada.
+                </p>
+
+                <form id="form-newton" class="form-grid">
+                    <div class="form-field full">
+                        <label for="nr-funcao">Função f(x)</label>
+                        <input type="text" id="nr-funcao" placeholder="ex: x**2 - 2" required>
+                        <small>A derivada será calculada automaticamente pela rosa encantada 🌹</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="nr-x0">Chute inicial (x₀)</label>
+                        <input type="number" id="nr-x0" step="any" placeholder="ex: 1.5" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="nr-tol">Tolerância (%)</label>
+                        <input type="number" id="nr-tol" step="any" placeholder="ex: 0.001" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="nr-iter">Máximo de iterações</label>
+                        <input type="number" id="nr-iter" placeholder="ex: 100" value="100" required>
+                    </div>
+
+                    <div class="form-field full">
+                        <button type="submit" class="btn-magic">
+                            <span>🌹 Revelar a Raiz 🌹</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultado-newton" class="resultado"></div>
+            </div>
+        </section>
+
+        <!-- RAPUNZEL — GAUSS -->
+        <section id="rapunzel" class="princess-section theme-rapunzel">
+            <div class="princess-header">
+                <div class="princess-icon">🗼</div>
+                <div class="princess-info">
+                    <h2>Rapunzel & a Eliminação de Gauss</h2>
+                    <p class="princess-quote">"Solte o sistema, Rapunzel..."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <p class="method-description">
+                    Os fios dourados de Rapunzel se entrelaçam em ordem perfeita.
+                    A eliminação de Gauss faz o mesmo com as equações: organiza,
+                    simplifica e desce a torre triangular até a solução.
+                </p>
+
+                <form id="form-gauss" class="form-grid">
+                    <div class="form-field">
+                        <label for="ga-tamanho">Número de equações (n)</label>
+                        <input type="number" id="ga-tamanho" min="2" max="10" placeholder="ex: 3" value="3" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label>&nbsp;</label>
+                        <button type="button" id="btn-gerar-matriz" class="btn-secundario">
+                            🗼 Gerar trança da matriz
+                        </button>
+                    </div>
+
+                    <div class="form-field full">
+                        <label>Matriz aumentada [A | b]</label>
+                        <div id="matriz-container" class="matriz-container"></div>
+                        <small>Preencha os coeficientes do sistema. A última coluna é o vetor de resultados (b).</small>
+                    </div>
+
+                    <div class="form-field full">
+                        <button type="submit" class="btn-magic">
+                            <span>👑 Resolver o Sistema 👑</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultado-gauss" class="resultado"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>✨ Feito com magia e matemática ✨</p>
+        <p class="footer-sub">Modelagem Computacional · AP2</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
